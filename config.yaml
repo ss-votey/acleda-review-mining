@@ -1,0 +1,34 @@
+project:
+  name: "ACLEDA Mobile Review Mining (2025)"
+  timezone: "Asia/Phnom_Penh"
+
+dataset:
+  start_date: "2025-01-01"
+  end_date_exclusive: "2026-01-01"   # keep: start <= date < end
+
+google_play:
+  app_id: "com.domain.acledabankqr"
+  locales:
+    - { country: "kh", lang: "km" }
+    - { country: "kh", lang: "en" }
+  batch_size: 200
+  sleep_seconds: 1.2
+
+app_store:
+  app_id: 1196285236  # TODO: replace with real Apple numeric app id
+  country: "kh"
+  max_pages: 10
+  sleep_seconds: 0.8
+
+topic_modeling:
+  k_min: 5
+  k_max: 18
+  random_state: 42
+  max_features: 15000
+  max_df: 0.95
+  min_df: 3
+
+outputs:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  out_dir: "outputs"
